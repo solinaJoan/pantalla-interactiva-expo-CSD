@@ -100,6 +100,10 @@ body {
     line-height: .95
 }
 
+.repertoris .copy strong {
+    font-size: clamp(50px, 3.2vw, 70px)
+}
+
 .tfg .copy strong {
     font-size: clamp(45px, 3.45vw, 66px)
 }
@@ -213,15 +217,21 @@ body {
 .cards {
     padding: 30px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
     gap: 26px;
     align-content: start;
     overflow-y: auto;
-    overscroll-behavior: contain
+    overscroll-behavior: contain;
 }
 
 .card {
-    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-width: 0;
+    height: auto;
     border: 1px solid #555;
     border-radius: 22px;
     overflow: hidden;
@@ -229,134 +239,57 @@ body {
     color: #fff;
     text-align: left;
     padding: 0;
-    cursor: pointer
+    cursor: pointer;
 }
 
-.card img {
+.card img,
+.card video {
     display: block;
+    flex-shrink: 0;
+    pointer-events: none;
     width: 100%;
+    height: auto;
     aspect-ratio: 16/9;
-    object-fit: cover
+    object-fit: cover;
+    background: #222;
 }
 
 .card div {
-    padding: 18px
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 18px;
 }
 
 .card strong {
     display: block;
-    font-size: 26px
+    font-size: 26px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 .card small {
     display: block;
     color: #ccc;
-    margin-top: 7px
+    margin-top: 9px;
+    font-size: 17px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
 }
 
-.badge {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 7px 11px;
-    border-radius: 999px;
-    background: var(--g);
-    color: #111;
-    font-weight: 800
-}
-
-.player {
-    grid-template-rows: 112px 1fr 126px
-}
-
-.stage {
-    position: relative;
-    display: grid;
-    place-items: center;
-    background-size: cover;
-    background-position: center
-}
-
-.stage:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, .55)
-}
-
-.play {
-    position: relative;
-    width: 116px;
-    height: 116px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: var(--t);
-    font-size: 48px
-}
-
-.caption {
-    position: absolute;
-    left: 42px;
-    bottom: 34px
-}
-
-.caption h2 {
-    font-size: 42px;
-    margin: 0
-}
-
-.pending {
-    position: absolute;
-    right: 22px;
-    top: 22px;
-    background: var(--g);
-    color: #111;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-weight: 800
-}
-
-.controls {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 0 32px
-}
-
-.progress {
-    flex: 1;
-    height: 9px;
-    background: #555;
-    border-radius: 9px
-}
-
-@media(max-width:1100px) {
-    .copy strong {
-        font-size: 46px
-    }
-
-    .cards {
-        padding: 18px;
-        gap: 18px
-    }
-
-    .topbar h1 {
-        font-size: 34px
-    }
+.card:focus-visible,
+.card:active {
+    outline: 6px solid var(--t);
+    outline-offset: -6px
 }
 
 .video-view {
     position: relative;
     background: #000;
     grid-template-rows: 1fr !important
-}
-
-.video-frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: #000
 }
 
 .video-native {
@@ -392,31 +325,17 @@ body {
     outline-offset: 3px
 }
 
-.video-message {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    padding: 80px;
-    background: #070707
-}
+@media(max-width:1100px) {
+    .copy strong {
+        font-size: 46px
+    }
 
-.video-message[hidden] {
-    display: none
-}
+    .cards {
+        padding: 18px;
+        gap: 18px
+    }
 
-.video-message div {
-    max-width: 760px
-}
-
-.video-message h2 {
-    font-size: 44px;
-    margin: 0 0 18px
-}
-
-.video-message p {
-    font-size: 21px;
-    line-height: 1.45;
-    color: #ccc
+    .topbar h1 {
+        font-size: 34px
+    }
 }
